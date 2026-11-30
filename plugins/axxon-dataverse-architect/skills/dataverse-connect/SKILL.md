@@ -67,5 +67,5 @@ esta implicancia de costo — no es gratis solo porque el setup lo sea.
   documentación vigente del repo al momento de ejecutar, puede haber cambiado.
 - Avisar siempre sobre el costo de Copilot Credits antes de correr esto con un cliente real —
   no es un detalle menor a omitir.
-- No reemplaza al D365 Architect MCP Server propio (ADR-002) — las otras 16 skills de este
+- No reemplaza al D365 Architect MCP Server propio (ADR-002, ver `../../references/decisiones-arquitectura.md`) — las otras 16 skills de este
   paquete no cambian su comportamiento por esta skill.

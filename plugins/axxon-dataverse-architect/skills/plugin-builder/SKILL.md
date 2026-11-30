@@ -200,7 +200,7 @@ PR enlazado a la User Story. **Puerta 3:** revisión humana del PR.
 - Nunca escribas código sin la Puerta 1 aprobada, ni pushees sin la Puerta 2.
 - Nunca registrés directo contra DEV sin pasar por Git/PR primero.
 - Nunca `pac plugin push` contra TEST o PROD — el plugin llega ahí dentro de la solución,
-  por el pipeline con gate humano (ADR-001).
+  por el pipeline con gate humano (ADR-001, ver `../../references/decisiones-arquitectura.md`).
 - Nunca omitas filtering attributes en un step de Update — pedí el campo específico si no
   está claro.
 - Nunca generes un plugin sync que haga llamadas HTTP externas — eso es candidato directo a

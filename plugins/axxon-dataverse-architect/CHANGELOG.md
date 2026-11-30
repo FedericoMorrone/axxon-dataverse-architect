@@ -1,5 +1,16 @@
 # Changelog — Axxon Dataverse Architect
 
+## v1.9.1-rc2 (2026-11-30)
+
+- **Referencias empaquetadas (AB#45558).** Lo que se instala de un plugin es solo su carpeta
+  `plugins/<plugin>/`: las rutas a `docs/` de la raíz del repo o a ADR de otro repo no existían en
+  la máquina del consultor. Ahora las skills apuntan a copias dentro del plugin.
+- Nuevo `references/ado-contract.md` (copia generada) y `references/decisiones-arquitectura.md`
+  (resumen de ADR-001 a ADR-006). `pro-code.md`, `canales.md`, `contexto-proyecto.md`,
+  `code-repo-manager`, `dataverse-connect`, `flow-builder` y `plugin-builder` apuntan ahí.
+- `environment-check`: se quitó la cita a "ADR-001 de `axxon-ado-connector`" (repo retirado); queda
+  la decisión vigente (ADO solo por el MCP oficial).
+
 ## v1.9.1-rc1 (2026-11-06)
 
 Conductor más liviano (reporte de usuario: "el skill del arquitecto quedó muy largo").

@@ -21,8 +21,8 @@ un reporte consolidado y un gate de autorización explícito antes de cualquier 
 
 **Deliberadamente no se adoptó** el mecanismo de autenticación de las otras 2 skills de ese
 mismo repo (`devops-login.md`, Device Code flow + `az` CLI para Azure DevOps) — ese enfoque
-ya quedó superado en nuestro ecosistema por el servidor MCP oficial de Azure DevOps (ver
-ADR-001 de `axxon-ado-connector`), que no necesita nada de la complejidad que esas skills
+ya quedó superado en nuestro ecosistema por el servidor MCP oficial de Azure DevOps (decisión
+vigente: ADO solo por el MCP oficial, sin PAT ni HTTP directo), que no necesita nada de la complejidad que esas skills
 manejan (recarga de PATH, rutas de fallback hardcodeadas, troubleshooting de TF400813).
 
 ## Herramientas que verifica
