@@ -28,7 +28,9 @@ confirmar que coincide con el ambiente que se pretende tocar — nunca asumir. L
 trabajan contra varios environments en paralelo; confundir uno por otro en esta skill es el
 error más caro posible. Para el canal DEV, además, la regla de "confirmar que es DEV" del
 conductor (`dataverse-architect`): URL igual a la DEV de `.d365-project.md`, y si se puede,
-`pac admin list --environment {URL}` para ver el **Type** — si es Production, no se opera.
+`pac admin list` sin filtros y buscar la fila cuya **Environment Url** coincida, para ver su
+**Type** — si es Production, no se opera; si no aparece, el tipo queda sin verificar y se pide
+confirmación explícita. No usar `--environment {URL}`: filtra por nombre o ID, no por URL.
 
 **Modo solo DEV:** si `.d365-project.md` declara TEST o PROD como `N/A`, el canal Pipeline
 hacia ese ambiente queda bloqueado — no hay destino de promoción.

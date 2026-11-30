@@ -1,5 +1,14 @@
 # Changelog — Axxon Dataverse Architect
 
+## v1.9.1-rc3 (2026-11-30)
+
+- **Gate "confirmar que es DEV" corregido (AB#45559).** Usaba `pac admin list --environment
+  {URL}`, pero ese filtro busca en el nombre o el ID del environment, no en la URL (verificado
+  en Microsoft Learn y en la ayuda de PAC CLI 1.34): con la URL no devolvía nada y el control
+  de tipo Production no se ejecutaba. Ahora `contexto-proyecto.md` y `solution-packager` listan
+  con `pac admin list` sin filtros y comparan la columna **Environment Url**; si no hay
+  coincidencia, el tipo se informa como no verificado y se pide confirmación explícita.
+
 ## v1.9.1-rc2 (2026-11-30)
 
 - **Referencias empaquetadas (AB#45558).** Lo que se instala de un plugin es solo su carpeta

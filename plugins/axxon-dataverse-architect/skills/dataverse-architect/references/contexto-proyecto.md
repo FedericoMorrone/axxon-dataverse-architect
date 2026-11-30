@@ -38,11 +38,18 @@ environment, así que no se puede verificar solo con él. La regla es:
 
 1. Mostrá la URL contra la que vas a operar y la URL de DEV de `.d365-project.md`; si no
    coinciden, pará.
-2. Si hay PAC CLI autenticado, verificá además: `pac env who` (environment activo) y
-   `pac admin list --environment {URL}` (columna **Type**: Sandbox, Developer, Production…).
-   `pac admin list` puede requerir permisos de administrador de Power Platform — si falla por
-   permisos, seguí con el paso 3. Si el Type es **Production**, pará: no se construye contra
-   un environment productivo.
+2. Si hay PAC CLI autenticado, verificá el **tipo** del environment:
+   - `pac env who` muestra el environment activo; tiene que ser la URL de DEV.
+   - `pac admin list` **sin filtros** lista los environments del tenant con las columnas
+     Environment, Environment Id, **Environment Url** y **Type**. Buscá la fila cuya
+     Environment Url coincida con la URL de DEV (sin distinguir mayúsculas ni la barra final)
+     y leé su Type.
+   - **No uses `--environment {URL}`**: ese filtro busca la cadena en el *nombre o el ID* del
+     environment, no en la URL, y con una URL no devuelve nada — el control no se haría.
+   - Si el Type es **Production**, pará: no se construye contra un environment productivo.
+   - Si ninguna fila coincide, o `pac admin list` falla (suele pedir permisos de administrador
+     de Power Platform), decí que **el tipo no se pudo verificar** y seguí con el paso 3 — no
+     lo des por verificado.
 3. Pedí la **confirmación explícita** del usuario de que es su environment de desarrollo.
 
 ## Log
