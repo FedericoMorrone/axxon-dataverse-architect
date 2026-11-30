@@ -15,7 +15,7 @@ cientos más), sin escribir una Azure Function custom.
 
 Esta skill usa el **FlowAgent MCP server** — un bundle oficial de Microsoft (Node.js 18+,
 `server/mcp.mjs`, stdio, 50+ tools), **no** el D365 Architect MCP Server que Axxon hostea por
-cliente (ver ADR-002). Verificá que el usuario tenga el connector `flowagent` agregado en
+cliente (ADR-002, ver `../../references/decisiones-arquitectura.md`). Verificá que el usuario tenga el connector `flowagent` agregado en
 Cowork (Customize → Connectors) antes de asumir que las tools están disponibles — si no está,
 decíselo explícitamente, no intentes emularlo con Web API directa.
 

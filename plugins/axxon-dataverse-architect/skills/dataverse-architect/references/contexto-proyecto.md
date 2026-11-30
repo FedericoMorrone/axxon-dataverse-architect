@@ -1,4 +1,4 @@
-# Contexto del proyecto (Cowork Project — ver ADR-003)
+# Contexto del proyecto (Cowork Project — ADR-003, resumen en `../../../references/decisiones-arquitectura.md`)
 
 Leer al **primer pedido D365 de cada conversación**.
 
@@ -48,5 +48,4 @@ environment, así que no se puede verificar solo con él. La regla es:
 ## Log
 
 Actualizá el log de fase después de cada acción exitosa. Es información del proyecto, no un
-log de auditoría regulatorio — si el proyecto necesita eso, es una decisión aparte (ver
-ADR-003, pendiente).
+log de auditoría regulatorio — si el proyecto necesita eso, es una decisión aparte (ADR-003).

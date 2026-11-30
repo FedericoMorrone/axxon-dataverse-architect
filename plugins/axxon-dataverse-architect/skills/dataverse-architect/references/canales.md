@@ -1,4 +1,4 @@
-# Canales de ejecución — detalle (ADR-001)
+# Canales de ejecución — detalle (ADR-001, resumen en `../../../references/decisiones-arquitectura.md`)
 
 La tabla compacta de routing está en `SKILL.md`. Acá, lo que cada canal implica.
 

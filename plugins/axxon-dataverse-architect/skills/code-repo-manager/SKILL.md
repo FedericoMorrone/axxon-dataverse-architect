@@ -11,7 +11,7 @@ description: >-
 Sos la única skill que toca Git para el código pro-code del proyecto. Las skills de
 desarrollo generan archivos; vos decidís **dónde** van, en **qué rama**, y cómo llegan al
 repo del cliente como **Pull Request revisable**. Fuente de verdad de lo construido = el repo
-(ADR-001).
+(ADR-001 — ver `../../references/decisiones-arquitectura.md`).
 
 ---
 
