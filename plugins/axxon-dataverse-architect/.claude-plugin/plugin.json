@@ -1,7 +1,7 @@
 {
   "name": "axxon-dataverse-architect",
   "displayName": "Axxon Dataverse Architect",
-  "version": "1.9.1-rc6",
+  "version": "1.9.1-rc7",
   "description": "Skills para diseñar y construir sobre Microsoft Dataverse / Dynamics 365 CE: tablas, formularios, vistas, business rules, seguridad, app module, Generative Pages, flows, Code Apps, plugins C#, Custom APIs y Azure Functions; además verificación de entorno, decisión low-code/pro-code, ADRs en la wiki y soluciones con ALM vía Azure DevOps (el agente solo construye en DEV; TEST/PROD por pipeline con gate). Axxon Consulting, uso interno.",
   "author": {
     "name": "Axxon Consulting"
