@@ -1,5 +1,14 @@
 # Changelog — Axxon Dataverse Architect
 
+## v1.9.1-rc6 (2026-12-02)
+
+- **`environment-check` por skill planificada (AB#45581).** Verifica solo lo que necesitan las
+  skills que se van a usar (tabla de atajo por plan), y suma: sesión de Azure CLI, el plugin
+  `power-automate` de Microsoft (MCP FlowAgent) y una **prueba real de salida HTTPS de Node** al
+  puerto 443, que detecta bloqueos de red o de políticas sobre `node.exe` antes de usar las skills.
+  Se corrigió la tabla de herramientas, que una nota partía en dos.
+- `azure-function-builder`: si el proyecto declara Azure `N/A`, frena y lo explica (AB#45574).
+
 ## v1.9.1-rc5 (2026-12-02)
 
 - **`flow-builder` pasa a ser la capa Axxon sobre el plugin de Microsoft (AB#45565).** Pedía agregar un
