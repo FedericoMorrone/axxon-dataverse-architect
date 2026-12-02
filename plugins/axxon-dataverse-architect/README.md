@@ -38,7 +38,7 @@ Skills de **Claude Cowork** especializadas en la construcción de soluciones sob
 | `config-generator/SKILL.md`   | config-generator        | Deployment settings, SDD, deployment checklist          | Git |
 | `app-composer/SKILL.md`       | app-composer            | App module, Sitemap, Dashboards, Charts                 | DEV / Web API |
 | `genpage-builder/SKILL.md`    | genpage-builder         | Generative Pages (React 17 + TS + Fluent, **Preview** de Microsoft) | PAC CLI directo |
-| `flow-builder/SKILL.md`       | flow-builder            | Power Automate cloud flows — vía FlowAgent MCP (servidor de Microsoft, no el propio) | MCP externo |
+| `flow-builder/SKILL.md`       | flow-builder            | Reglas Axxon para Power Automate cloud flows; el build lo hace el plugin `power-automate` de Microsoft (MCP FlowAgent, prerrequisito) | MCP externo |
 | `code-app-builder/SKILL.md`   | code-app-builder        | Power Apps Code Apps (React + Vite + TS, 1500+ connectors) — **verificar GA/Preview vigente** | PAC CLI / npx directo |
 | `build-approach-advisor/SKILL.md` | build-approach-advisor | Decide low-code vs. pro-code por necesidad y arma el Plan de construcción (Puerta 1) | — (decide, no construye) |
 | `code-repo-manager/SKILL.md` | code-repo-manager | Repo ADO del proyecto: estructura, rama por User Story, Puerta 2, PR enlazado — nunca mergea | Git |

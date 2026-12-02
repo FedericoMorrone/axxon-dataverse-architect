@@ -1,5 +1,15 @@
 # Changelog — Axxon Dataverse Architect
 
+## v1.9.1-rc5 (2026-12-02)
+
+- **`flow-builder` pasa a ser la capa Axxon sobre el plugin de Microsoft (AB#45565).** Pedía agregar un
+  connector `flowagent` en Cowork, pero FlowAgent es un MCP local (Node 18+, `az login`) que viene en el
+  plugin `power-automate` de `microsoft/power-platform-skills`. Ahora la skill documenta ese
+  prerrequisito (origen, versión probada 3.2.10, instalación, soporte por GitHub Issues, telemetría
+  activada por defecto, Cowork no verificado) y deja solo las reglas Axxon: solo DEV, el flow dentro de
+  la solución con connection references, confirmación antes de publicar, promoción por pipeline.
+- README y `canales.md` alineados con el prerrequisito.
+
 ## v1.9.1-rc4 (2026-12-02)
 
 - **Descripción de `plugin.json` de 614 a 436 caracteres (AB#45566).** Con 614 el plugin no se podía
