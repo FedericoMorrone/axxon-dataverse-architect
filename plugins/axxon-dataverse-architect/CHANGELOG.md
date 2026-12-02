@@ -1,5 +1,10 @@
 # Changelog — Axxon Dataverse Architect
 
+## v1.9.1-rc7 (2026-12-02)
+
+- Copia del contrato ADO regenerada (v1.1): tag `fase0-peso-{n}` y `backlog-{id local}` en §3 y
+  sección §10 «Backlog local» (FEAT-001, AB#45961).
+
 ## v1.9.1-rc6 (2026-12-02)
 
 - **`environment-check` por skill planificada (AB#45581).** Verifica solo lo que necesitan las
