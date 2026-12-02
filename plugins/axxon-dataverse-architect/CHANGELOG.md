@@ -1,5 +1,12 @@
 # Changelog — Axxon Dataverse Architect
 
+## v1.9.1-rc4 (2026-12-02)
+
+- **Descripción de `plugin.json` de 614 a 436 caracteres (AB#45566).** Con 614 el plugin no se podía
+  guardar en la cuenta. La nueva menciona también lo agregado desde 1.9 (decisión low-code/pro-code,
+  ADRs en la wiki) y la regla de ALM. Se controla con `axxon-dataverse-agent/scripts/check_descripciones.py`.
+- Copia del contrato ADO regenerada (§9 con fuente verificada, AB#45560).
+
 ## v1.9.1-rc3 (2026-11-30)
 
 - **Gate "confirmar que es DEV" corregido (AB#45559).** Usaba `pac admin list --environment
