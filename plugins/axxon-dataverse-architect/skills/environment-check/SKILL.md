@@ -1,15 +1,16 @@
 ---
 name: environment-check
 description: >-
-  Verifica herramientas locales (Node.js, PAC CLI, .NET SDK, Git, Azure CLI, Functions Core
-  Tools) antes de las skills de construcción. Solo reporta, nunca instala.
+  Verifica, según las skills que se van a usar, herramientas locales (Node.js, PAC CLI, .NET,
+  Git, Azure CLI y su sesión, Functions Core Tools, plugin power-automate) y la salida HTTPS de
+  Node. Solo reporta, nunca instala.
 ---
 
 # Environment Check — Axxon Dataverse Architect
 
-Verificás que las herramientas de CLI que 3 de nuestras skills necesitan estén instaladas
-**antes** de que esas skills arranquen a trabajar y fallen a mitad de camino por falta de una
-herramienta. No instalás nada — reportás y esperás confirmación.
+Verificás que las herramientas que necesitan las skills **que se van a usar** estén
+instaladas y funcionando **antes** de que esas skills arranquen y fallen a mitad de camino.
+No instalás nada — reportás y esperás confirmación.
 
 ---
 
@@ -29,18 +30,52 @@ manejan (recarga de PATH, rutas de fallback hardcodeadas, troubleshooting de TF4
 
 | Herramienta | Comando de verificación | La necesita | Versión mínima |
 |---|---|---|---|
-| Node.js | `node --version` | `genpage-builder`, `code-app-builder` | LTS (≥18) |
+| Node.js | `node --version` | `genpage-builder`, `code-app-builder`, `flow-builder` (MCP FlowAgent) | LTS (≥18) |
 | PAC CLI | `pac` sin argumentos (la versión sale en la 2.ª línea: `Version: 1.x.y+…`) | `genpage-builder`, `code-app-builder`, `plugin-builder`, `solution-packager`, `dataverse-connect` | Generative Pages: **la última** (Microsoft pide "Latest"); plug-in packages: ≥1.17. La numeración es **1.x** |
 | Azure Functions Core Tools | `func --version` | `azure-function-builder` | Cualquiera reciente |
 | Azure CLI | `az --version` | `azure-function-builder`, opcionalmente `genpage-builder` (solo si crea entidades nuevas) | Cualquiera reciente |
+| .NET SDK | `dotnet --version` | `plugin-builder`, `azure-function-builder` (build y tests) | El que soporte el target del proyecto (plugins: .NET Framework `net462` vía SDK-style; Functions: la versión de .NET del proyecto) |
+| Git | `git --version` | `code-repo-manager` | Cualquiera reciente, con credenciales configuradas para el ADO del proyecto (no se verifican ni se piden: si un `git fetch` falla por auth, se reporta) |
+| Sesión de Azure CLI | `az account show --query "{tenant:tenantId, usuario:user.name}" -o table` | `flow-builder`, `azure-function-builder`, `genpage-builder` (si crea entidades) | Sesión iniciada en el tenant del proyecto. Nunca pidas ni muestres tokens |
+| Plugin `power-automate` de Microsoft (MCP FlowAgent) | Que las tools del servidor `flowagent` estén en la sesión; en Claude Code, también `claude plugin list` | `flow-builder` | Versión probada 3.2.10 (ver el prerrequisito en `flow-builder`). Necesita Node.js ≥18 |
+| Salida HTTPS de Node | Ver "Prueba de conectividad" abajo | `flow-builder`, `genpage-builder`, `code-app-builder` | Responde por el puerto 443 |
 
 > PAC CLI no documenta `pac --version`: se usa `pac` sin argumentos. Desde la 1.32, `pac org`
 > pasó a `pac env` (`org` sigue funcionando). Actualizar depende de cómo se instaló: .NET Tool
 > → `dotnet tool update --global Microsoft.PowerApps.CLI.Tool`; MSI de Windows →
 > `pac install latest`; extensión de VS Code → se actualiza con la extensión. Fuente:
 > Microsoft Learn, *Install and configure Microsoft Power Platform CLI*.
-| .NET SDK | `dotnet --version` | `plugin-builder`, `azure-function-builder` (build y tests) | El que soporte el target del proyecto (plugins: .NET Framework `net462` vía SDK-style; Functions: la versión de .NET del proyecto) |
-| Git | `git --version` | `code-repo-manager` | Cualquiera reciente, con credenciales configuradas para el ADO del proyecto (no se verifican ni se piden: si un `git fetch` falla por auth, se reporta) |
+
+## Por skill planificada
+
+Preguntá (o deducí del pedido) qué skills se van a usar y verificá **solo** la unión de sus
+herramientas, según la columna "La necesita" de la tabla. Si el usuario no sabe todavía, usá
+este atajo:
+
+| Plan | Herramientas |
+|---|---|
+| Customización low-code (tablas, forms, vistas, reglas, seguridad, app) | Ninguna local: van por el MCP del proyecto |
+| Flows | Node.js, sesión de Azure CLI, plugin `power-automate`, salida HTTPS de Node |
+| Generative Pages / Code Apps | Node.js, PAC CLI, salida HTTPS de Node (+ Azure CLI si crea entidades) |
+| Plugins C# | .NET SDK, PAC CLI, Git |
+| Azure Functions | .NET SDK, Functions Core Tools, Azure CLI y su sesión, Git |
+| Soluciones / ALM | PAC CLI |
+
+## Prueba de conectividad (salida HTTPS de Node)
+
+Tener Node instalado no alcanza: si la red o una política del equipo bloquea a `node.exe`,
+las skills que dependen de un MCP local o de `npx` fallan recién al usarlas. Probalo con una
+conexión real por el puerto 443 a un endpoint público de Microsoft (solo lectura, sin datos
+del proyecto):
+
+```bash
+node -e "require('https').get('https://login.microsoftonline.com',r=>{console.log('HTTPS OK',r.statusCode);process.exit(0)}).on('error',e=>{console.log('HTTPS FALLA',e.code);process.exit(1)})"
+```
+
+Cualquier código de estado HTTP (200, 302…) es OK: lo que se prueba es la salida. Si falla
+(`ENOTFOUND`, `ECONNREFUSED`, `ETIMEDOUT`, `UNABLE_TO_VERIFY_LEAF_SIGNATURE`…), reportalo
+tal cual: suele ser un proxy, un firewall o una política de TI sobre `node.exe`, y lo resuelve
+TI, no el agente.
 
 ## Dónde se verifica (host)
 
@@ -59,12 +94,12 @@ Antes de reportar:
 
 ## Flujo
 
-1. Correr los comandos de verificación de las herramientas que necesita la skill que se va a
-   usar (no todas siempre).
+1. Correr los comandos de verificación de las herramientas que necesitan las skills
+   planificadas (ver "Por skill planificada"), incluida la prueba de conectividad si aplica.
 2. Armar un reporte consolidado (tabla: herramienta, instalada sí/no, versión encontrada,
    cumple el mínimo sí/no), con la línea de host.
-3. Mostrárselo al usuario **antes** de invocar `genpage-builder`/`code-app-builder`/
-   `azure-function-builder` — no arrancar la skill de construcción con algo faltante.
+3. Mostrárselo al usuario **antes** de invocar la skill de construcción — no arrancarla con
+   algo faltante.
 4. Si falta algo o la versión no alcanza: **nunca instalar automáticamente** — decirle al
    usuario qué falta y esperar confirmación explícita de que quiere proceder con la
    instalación (y aun con confirmación, la instalación en sí la hace el usuario en su

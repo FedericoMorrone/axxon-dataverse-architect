@@ -33,7 +33,9 @@ arranques `func init` con una herramienta faltante.
 La suscripción de Azure destino ya está definida ahí (sección "Azure — suscripciones") — no
 le preguntes al usuario de nuevo ni asumas una suscripción por default. Si esa sección está
 vacía o no existe el archivo, es el mismo gate bloqueante que ya rige para el resto de Fase 2
-(ver `axxon-orchestrator`) — parás y lo pedís, no improvisás.
+(ver `axxon-orchestrator`) — parás y lo pedís, no improvisás. Si dice `N/A`, el proyecto
+declaró que no usa Azure: no hay dónde desplegar una Function. Decilo y pará; si la necesidad
+es real, es una decisión de arquitectura del proyecto (suscripción nueva o otra solución).
 
 ## Triggers relevantes para integración con D365
 
